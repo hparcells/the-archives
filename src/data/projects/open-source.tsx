@@ -74,5 +74,35 @@ export const OPEN_SOURCE_PROJECTS: Project[] = [
     },
     featured: false,
     defaultHidden: false
+  },
+  {
+    type: 'open-source',
+    date: '2026-06-03',
+    startDate: '',
+    name: 'Migrate chromix-too Extension to Manifest V3',
+    tagline:
+      'Update an essential Chrome extension in my workflow to work in the latest versions Chrome.',
+    images: [],
+    status: 'complete',
+    description: (
+      <>
+        <p>
+          A core part of my workflow is the use of <code>chromix-too</code>, a tool that allows the
+          control of Google Chrome from the command line. Specifically, I use it to manage my open
+          tabs, either opening a URL or focusing it if it exists or or bulk closing tabs.
+        </p>
+        <p>
+          As of July 2025, Manifest V2 extensions have been entirely disabled. This pull request
+          updates the extension to Manifest V3 by using a service worker.
+        </p>
+      </>
+    ),
+    technologies: ['CoffeeScript'],
+    links: {
+      github: 'https://github.com/smblott-github/chromix-too',
+      pullRequest: 'https://github.com/smblott-github/chromix-too/pull/27'
+    },
+    featured: false,
+    defaultHidden: false
   }
 ];
