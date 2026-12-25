@@ -63,10 +63,10 @@ const WEBSITE_VERSIONS = [
   },
   {
     date: '2019',
-    title: 'Version 6',
+    title: 'Version 5',
     content: (
       <p>
-        Same as Version 5, but using{' '}
+        Same as Version 4, but using{' '}
         <a
           href='https://sass-lang.com/'
           target='_blank'
@@ -79,7 +79,7 @@ const WEBSITE_VERSIONS = [
   },
   {
     date: '2019',
-    title: 'Version 7',
+    title: 'Version 6',
     content: (
       <p>
         Rewrote everything in{' '}
@@ -102,12 +102,12 @@ const WEBSITE_VERSIONS = [
   },
   {
     date: '2019',
-    title: 'Version 8',
+    title: 'Version 7',
     content: <p>Moved toward a single-page portfolio. The Archives makes its first appearance.</p>
   },
   {
     date: '2020',
-    title: 'Version 9',
+    title: 'Version 8',
     content: (
       <p>
         Started using{' '}
@@ -130,7 +130,7 @@ const WEBSITE_VERSIONS = [
   },
   {
     date: '2023',
-    title: 'Version 9.5',
+    title: 'Version 9',
     content: (
       <p>
         Complete redesign of the website, further refining its portfolio look-and-feel. Implemented

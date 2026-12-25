@@ -10,7 +10,8 @@ describe('Navigation', () => {
       { title: 'Developer Background', href: '/background', heading: 'Developer Background' },
       { title: 'Tools and Workflow', href: '/tools', heading: 'Tools and Workflow' },
       { title: 'This Website', href: '/website', heading: 'This Website' },
-      { title: 'Cool People', href: '/cool', heading: 'Cool People' }
+      { title: 'Cool People', href: '/cool', heading: 'Cool People' },
+      { title: 'Side Quests', href: '/side-quests', heading: 'Side Quests' }
     ];
 
     links.forEach(({ title, href, heading }) => {

@@ -35,6 +35,7 @@ const sections: Section[] = [
     title: 'Other',
     items: [
       { title: 'Cool People', to: '/cool' },
+      { title: 'Side Quests', to: '/side-quests' },
       { title: 'Internet Links', to: '/links' },
       { title: 'Support / Ko-fi', to: 'https://ko-fi.com/hunterparcells' }
     ]

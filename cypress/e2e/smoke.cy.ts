@@ -35,6 +35,13 @@ describe('Smoke Tests', () => {
     cy.get('h1').should('contain', 'Cool People');
   });
 
+  it('side quests page renders', () => {
+    cy.visit('/side-quests');
+    cy.get('h1').should('contain', 'Side Quests');
+    cy.contains('Completed').should('be.visible');
+    cy.contains('In Progress').should('be.visible');
+  });
+
   it('website page renders', () => {
     cy.visit('/website');
     cy.get('h1').should('contain', 'This Website');
