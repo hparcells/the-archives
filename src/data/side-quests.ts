@@ -3,6 +3,7 @@ import {
   Briefcase,
   Eclipse,
   Globe,
+  GraduationCap,
   HandCoins,
   KeyRound,
   Pencil,
@@ -97,6 +98,25 @@ const CAREER_SIDE_QUESTS: SideQuest[] = [
     date: '2024-08'
   },
   {
+    title: 'Tutorial Complete',
+    icon: GraduationCap,
+    category: 'career',
+    tiers: [
+      {
+        label: 'High School',
+        description: 'Graduate from high school.',
+        rarity: 'common',
+        date: '2022-06'
+      },
+      {
+        label: 'College',
+        description: 'Graduate from college.',
+        rarity: 'rare',
+        date: '2026-05'
+      }
+    ]
+  },
+  {
     title: 'Main Quest Accepted',
     description: 'Land your first full-time developer job.',
     icon: Briefcase,
@@ -138,12 +158,12 @@ const GAMING_SIDE_QUESTS: SideQuest[] = [
   }
 ];
 
-const CREATIVE_SIDE_QUESTS: SideQuest[] = [
+const CREATIVE_AND_SKILLS_SIDE_QUESTS: SideQuest[] = [
   {
     title: 'Artist',
     description: 'Learn to draw.',
     icon: Pencil,
-    category: 'creative',
+    category: 'creative-and-skills',
     rarity: 'common',
     date: '2024-11'
   },
@@ -151,33 +171,37 @@ const CREATIVE_SIDE_QUESTS: SideQuest[] = [
     title: 'New Skin Unlocked',
     description: 'Cosplay at a convention.',
     icon: Shirt,
-    category: 'creative',
+    category: 'creative-and-skills',
     rarity: 'rare'
-  }
-];
-
-const LIFE_SIDE_QUESTS: SideQuest[] = [
-  {
-    title: 'Cuber',
-    description: "Solve a Rubik's Cube in under a minute.",
-    icon: Box,
-    category: 'life',
-    rarity: 'common',
-    date: '2016-06'
   },
   {
     title: 'Cuber',
-    description: "Solve a Rubik's Cube in under 30 seconds.",
     icon: Box,
-    category: 'life',
-    rarity: 'rare'
+    category: 'creative-and-skills',
+    tiers: [
+      {
+        label: '60s',
+        description: "Solve a Rubik's Cube in under a minute.",
+        rarity: 'common',
+        date: '2016-06'
+      },
+      {
+        label: '30s',
+        description: "Solve a Rubik's Cube in under 30 seconds.",
+        rarity: 'rare'
+      },
+      {
+        label: '20s',
+        description: "Solve a Rubik's Cube in under 20 seconds.",
+        rarity: 'legendary'
+      }
+    ]
   },
-
   {
     title: 'Kickflip%',
     description: 'Land a kickflip.',
     icon: Rotate3D,
-    category: 'life',
+    category: 'creative-and-skills',
     rarity: 'rare'
   }
 ];
@@ -203,7 +227,6 @@ export const SIDE_QUESTS: SideQuest[] = [
   ...ADVENTURE_SIDE_QUESTS,
   ...CAREER_SIDE_QUESTS,
   ...GAMING_SIDE_QUESTS,
-  ...CREATIVE_SIDE_QUESTS,
-  ...LIFE_SIDE_QUESTS,
+  ...CREATIVE_AND_SKILLS_SIDE_QUESTS,
   ...MYTHIC_SIDE_QUESTS
 ];

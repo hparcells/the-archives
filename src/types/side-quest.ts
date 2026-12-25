@@ -9,25 +9,40 @@ export const SIDE_QUEST_RARITY_LABELS: Record<SideQuestRarity, string> = {
   mythic: 'Mythic'
 };
 
-export type SideQuestCategory = 'adventure' | 'career' | 'gaming' | 'creative' | 'life';
+export type SideQuestCategory = 'adventure' | 'career' | 'gaming' | 'creative-and-skills';
 
 export const SIDE_QUEST_CATEGORY_LABELS: Record<SideQuestCategory, string> = {
   adventure: 'Adventure',
   career: 'Career',
   gaming: 'Gaming',
-  creative: 'Creative',
-  life: 'Life'
+  'creative-and-skills': 'Creative and Skills'
 };
 
-export interface SideQuest {
+interface SideQuestBase {
   title: string;
-  description: string;
   flavorText?: string;
   icon: LucideIcon;
   category: SideQuestCategory;
+}
+
+export interface StandardSideQuest extends SideQuestBase {
+  description: string;
   rarity: SideQuestRarity;
   /** Completion month, formatted as `yyyy-MM`. Omit if not completed yet. */
   date?: string;
-  /** For countable quests. Without a `date` or `progress`, a quest is locked. */
   progress?: { current: number; total: number };
+  tiers?: never;
 }
+
+export interface SideQuestTier {
+  label: string;
+  description: string;
+  rarity: SideQuestRarity;
+  date?: string;
+}
+
+export interface TieredSideQuest extends SideQuestBase {
+  tiers: SideQuestTier[];
+}
+
+export type SideQuest = StandardSideQuest | TieredSideQuest;

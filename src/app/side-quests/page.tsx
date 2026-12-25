@@ -7,9 +7,11 @@ import SectionHeader from '@/components/SectionHeader';
 import SideQuestItem from '@/components/SideQuestItem';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 
-import { SIDE_QUEST_CATEGORY_LABELS, SideQuest } from '@/types/side-quest';
+import { SIDE_QUEST_CATEGORY_LABELS } from '@/types/side-quest';
 
 import { SIDE_QUESTS } from '@/data/side-quests';
+
+import { getSideQuestState } from '@/util/side-quest';
 
 const CATEGORY_OPTIONS = [
   { label: 'All', value: 'all' },
@@ -17,9 +19,9 @@ const CATEGORY_OPTIONS = [
 ];
 
 const SECTIONS = [
-  { title: 'Completed', filter: (q: SideQuest) => Boolean(q.date) },
-  { title: 'In Progress', filter: (q: SideQuest) => !q.date && Boolean(q.progress) },
-  { title: 'Locked', filter: (q: SideQuest) => !q.date && !q.progress }
+  { title: 'In Progress', status: 'in-progress' },
+  { title: 'Completed', status: 'completed' },
+  { title: 'Locked', status: 'locked' }
 ];
 
 function SideQuests() {
@@ -27,7 +29,9 @@ function SideQuests() {
 
   const visibleQuests = SIDE_QUESTS.filter(({ category }) => {
     return selectedCategory === 'all' || category === selectedCategory;
-  }).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+  })
+    .map((item) => ({ item, state: getSideQuestState(item) }))
+    .sort((a, b) => (b.state.date ?? '').localeCompare(a.state.date ?? ''));
 
   return (
     <PageLayout
@@ -39,8 +43,8 @@ function SideQuests() {
         value={selectedCategory}
         onChange={setSelectedCategory}
       />
-      {SECTIONS.map(({ title, filter }) => {
-        const quests = visibleQuests.filter(filter);
+      {SECTIONS.map(({ title, status }) => {
+        const quests = visibleQuests.filter(({ state }) => state.status === status);
         if (quests.length === 0) {
           return null;
         }
@@ -52,10 +56,11 @@ function SideQuests() {
               rightText={String(quests.length)}
             />
             <ul className='list-none pl-0'>
-              {quests.map((item) => (
+              {quests.map(({ item, state }) => (
                 <SideQuestItem
                   key={item.title}
                   item={item}
+                  state={state}
                 />
               ))}
             </ul>

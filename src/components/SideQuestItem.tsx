@@ -1,6 +1,13 @@
 import { format, parseISO } from 'date-fns';
 
-import { SIDE_QUEST_RARITY_LABELS, SideQuest, SideQuestRarity } from '@/types/side-quest';
+import {
+  SIDE_QUEST_RARITY_LABELS,
+  SideQuest,
+  SideQuestRarity,
+  SideQuestTier
+} from '@/types/side-quest';
+
+import { SideQuestState } from '@/util/side-quest';
 
 const RARITY_STYLES: Record<
   SideQuestRarity,
@@ -38,32 +45,59 @@ const LOCKED_STYLES = {
   label: 'text-stone-500'
 };
 
-function QuestProgressBar({ item }: { item: SideQuest }) {
-  if (!item.progress) {
+function QuestDate({ date }: { date: string }) {
+  return <time dateTime={date}>{format(parseISO(date), 'MMM yyyy')}</time>;
+}
+
+function QuestProgressBar({ state }: { state: SideQuestState }) {
+  if (!state.progress) {
     return null;
   }
-  const { current, total } = item.progress;
+  const { current, total } = state.progress;
 
   return (
     <div
       className='h-1 mt-3 max-w-sm rounded-full bg-stone-800 overflow-hidden'
       role='progressbar'
-      aria-label={`${item.title} progress`}
+      aria-label={`${state.title} progress`}
       aria-valuenow={current}
       aria-valuemin={0}
       aria-valuemax={total}
     >
       <div
-        className={`h-full ${RARITY_STYLES[item.rarity].bar}`}
+        className={`h-full ${RARITY_STYLES[state.rarity].bar}`}
         style={{ width: `${(current / total) * 100}%` }}
       />
     </div>
   );
 }
 
-function QuestStatus({ item: { date, progress } }: { item: SideQuest }) {
+function QuestTiers({ tiers }: { tiers: SideQuestTier[] }) {
+  return (
+    <ol className='flex gap-2 mt-3 max-w-sm list-none pl-0'>
+      {tiers.map(({ label, rarity, date }) => (
+        <li
+          key={label}
+          className='flex-1 min-w-0'
+        >
+          <div
+            className={`h-1 mb-2 rounded-full ${date ? RARITY_STYLES[rarity].bar : 'bg-stone-800'}`}
+          />
+          <p className={`mono text-xs ${date ? RARITY_STYLES[rarity].label : 'text-stone-500'}`}>
+            {label}
+          </p>
+          <p className='mono text-2xs text-stone-500'>
+            {date ? <QuestDate date={date} /> : 'Locked'}
+          </p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function QuestStatus({ state: { date, progress } }: { state: SideQuestState }) {
   if (date) {
-    return <time dateTime={date}>{format(parseISO(date), 'MMM yyyy')}</time>;
+    return <QuestDate date={date} />;
   }
   if (progress) {
     return `${progress.current} / ${progress.total}`;
@@ -71,9 +105,10 @@ function QuestStatus({ item: { date, progress } }: { item: SideQuest }) {
   return 'Locked';
 }
 
-function SideQuestItem({ item }: { item: SideQuest }) {
-  const { title, description, flavorText, icon: Icon, rarity, date, progress } = item;
-  const isLocked = !date && !progress;
+function SideQuestItem({ item, state }: { item: SideQuest; state: SideQuestState }) {
+  const { flavorText, icon: Icon, tiers } = item;
+  const { title, description, rarity } = state;
+  const isLocked = state.status === 'locked';
   const styles = isLocked ? LOCKED_STYLES : RARITY_STYLES[rarity];
 
   return (
@@ -96,12 +131,12 @@ function SideQuestItem({ item }: { item: SideQuest }) {
           </h3>
           <p className={`text-sm ${isLocked ? 'text-stone-500' : ''}`}>{description}</p>
           {flavorText && <p className='text-sm text-stone-500 italic mt-1'>{flavorText}</p>}
-          {!date && progress && <QuestProgressBar item={item} />}
+          {tiers ? <QuestTiers tiers={tiers} /> : <QuestProgressBar state={state} />}
         </div>
         <div className='flex sm:flex-col sm:items-end gap-3 sm:gap-1 shrink-0'>
           <p className={`mono text-xs ${styles.label}`}>{SIDE_QUEST_RARITY_LABELS[rarity]}</p>
           <p className='mono text-xs text-stone-500'>
-            <QuestStatus item={item} />
+            <QuestStatus state={state} />
           </p>
         </div>
       </div>
